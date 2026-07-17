@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  @apply bg-ink text-bone antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #ff4d00;
+  color: #0a0a0a;
+}
+
+.noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+}
+
+.text-stroke {
+  -webkit-text-stroke: 1.5px #edeae3;
+  color: transparent;
+}
+
+.text-stroke-ember {
+  -webkit-text-stroke: 1.5px #ff4d00;
+  color: transparent;
+}
+
+@media (max-width: 768px) {
+  .text-stroke,
+  .text-stroke-ember {
+    -webkit-text-stroke-width: 1px;
+  }
+}
