@@ -2,7 +2,7 @@ const u = (id: string, w = 1600) =>
   `https://images.unsplash.com/photo-${id}?q=80&w=${w}&auto=format&fit=crop`;
 
 export const IMG = {
-  heroCut: u("1517836357463-d25dfeac3438", 1200),
+  heroCut: "/hero_3.png",
   ticker: u("1571902943202-507ec2618e8f", 1200),
   problema: u("1526506118085-60ce8714f8c5", 1200),
   pilar1: u("1534438327276-14e5300c3a48", 1200),

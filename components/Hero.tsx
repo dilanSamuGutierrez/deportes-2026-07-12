@@ -53,23 +53,31 @@ export default function Hero() {
       {/* ===== DESKTOP (lg+): composición absoluta ===== */}
 
       {/* Imagen central, detrás de la tipografía */}
-      <motion.div
-        style={{ y: yImg }}
-        className="hidden lg:absolute lg:left-1/2 lg:top-1/2 lg:block lg:h-[58vh] lg:w-[34vw] lg:-translate-x-1/2 lg:-translate-y-1/2"
-      >
-        <motion.div style={{ scale: scaleImg }} className="absolute inset-0 overflow-hidden">
-          <Image
-            src={IMG.heroCut}
-            alt="BRIEF: foto vertical — atleta en plena sentadilla con barra cargada, gimnasio oscuro, luz dura lateral naranja, sudor visible, plano medio frontal"
-            fill
-            priority
-            className="object-cover"
-            sizes="34vw"
-          />
-        </motion.div>
-        <div className="absolute inset-0 bg-ember/15 mix-blend-multiply" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-ink/30" />
-      </motion.div>
+      {/* Imagen central, detrás de la tipografía */}
+<motion.div
+  style={{ y: yImg }}
+  className="hidden lg:absolute lg:inset-y-0 lg:left-1/2 lg:z-0 lg:block lg:h-full lg:w-[42vw] lg:-translate-x-1/2"
+>
+  <motion.div
+    style={{ scale: scaleImg }}
+    className="absolute inset-0 overflow-hidden"
+  >
+    <Image
+      src={IMG.heroCut}
+      alt="BRIEF: foto vertical — atleta en plena sentadilla con barra cargada, gimnasio oscuro, luz dura lateral naranja, sudor visible, plano medio frontal"
+      fill
+      priority
+      className="object-contain object-bottom"
+      sizes="42vw"
+    />
+  </motion.div>
+
+  {/* Luz suave */}
+  <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,120,40,0.18)_0%,transparent_70%)]" />
+
+  {/* Overlay */}
+  <div className="absolute inset-0 bg-gradient-to-t from-ink/20 via-transparent to-ink/10" />
+</motion.div>
 
       {/* Capa de palabras gigantes: ocupa TODA la sección */}
       <motion.div style={{ opacity: fade }} className="hidden lg:absolute lg:inset-0 lg:z-10 lg:block">
@@ -137,7 +145,7 @@ export default function Hero() {
         </div>
 
         {/* Imagen full-bleed, sin bordes */}
-        <motion.div
+      <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5, duration: 0.8 }}
@@ -149,10 +157,12 @@ export default function Hero() {
               alt="BRIEF: foto vertical — atleta en plena sentadilla con barra cargada, gimnasio oscuro, luz dura lateral naranja, sudor visible, plano medio frontal"
               fill
               priority
-              className="object-cover"
+              className="object-cover object-center scale-[1.05] contrast-110 brightness-[1.05] saturate-110"
               sizes="100vw"
             />
           </motion.div>
+
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_40%,rgba(0,0,0,.18)_100%)]" />
           <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-transparent" />
         </motion.div>
 
